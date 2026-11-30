@@ -1,0 +1,122 @@
+# Tier 4 (Fable): new systems from scratch, large migrations, open-ended planning, security-critical design.
+# One message per line. "\n" inside a line is a newline in the message. Lines starting with # are comments.
+Plan a development of a full web app
+Plan the architecture for a multi-tenant SaaS app
+Migrate the monolith to services
+Build a complete e-commerce platform from scratch: catalog, cart, checkout, payments, admin, and deployment
+Design a distributed rate limiter that works across regions with eventual consistency
+Rewrite our Python backend in Go
+Design the authentication and authorization system for a banking app, including key management and audit requirements
+We're moving from AWS to GCP. Plan the whole migration with zero downtime
+Design a real-time collaborative document editor like a shared notebook, with CRDTs, presence and offline support
+Build a compiler for a small programming language: lexer, parser, type checker and code generation to WebAssembly
+Plan the technical roadmap for the next year: we need to scale from 10k to 10M users
+Design a payments ledger system that's double-entry, auditable and handles multiple currencies and reconciliation
+Create a full mobile app and backend for a food delivery service, from nothing
+Design the data platform for our company: ingestion, warehouse, transformations, governance and BI
+Migrate our 500k-line AngularJS frontend to React incrementally without stopping feature work
+Design a secure multi-tenant isolation model for our platform, customers run their own code on it
+Build a distributed job scheduler with leader election, retries and exactly-once semantics
+Architect a video streaming platform: upload, transcoding, CDN delivery, DRM and recommendations
+Design a zero-trust security architecture for our internal services
+Plan how to split our shared Postgres database into per-service databases without losing consistency
+Build an LLM agent framework from scratch with tools, memory, planning and evaluation
+Design a HIPAA compliant architecture for storing and sharing patient records
+Create a new programming language runtime with garbage collection
+Design a global, low-latency key-value store with configurable consistency
+I want to build a startup product that helps small restaurants manage inventory. Plan everything: architecture, stack, MVP scope, milestones
+Re-architect our event-driven system: we have 40 services talking through a mess of queues and direct calls
+Design the end-to-end encryption protocol for our messaging app, including key exchange, multi-device and backups
+Plan a migration from a self-hosted Kubernetes cluster to a managed one across three regions
+Build a full-featured trading system: order book, matching engine, risk checks, market data feed
+Design an observability platform for our org: metrics, logs, traces, alerting and SLOs across 200 services
+Write a complete operating system kernel for a hobby project: bootloader, memory management, scheduler
+Design an identity provider supporting OAuth2, OIDC, SAML, SCIM and MFA for our enterprise customers
+Plan and build the infrastructure as code for our whole company on Terraform, from scratch
+Design a search engine for 1 billion documents with ranking, sharding and real-time indexing
+Create a multiplayer game server architecture that handles 100k concurrent players with low latency
+Plan the rewrite of our legacy COBOL batch system into modern services
+Design a feature store and ML platform for training and serving models company-wide
+Design our disaster recovery strategy across regions with RPO under 1 minute
+Architect a marketplace platform with buyers, sellers, escrow payments, disputes and reviews
+Build a database engine with a query planner, B-tree storage and transactions
+Plan a migration from REST to an event-sourced architecture for our core domain
+Design the architecture for an IoT platform that ingests data from 5 million devices
+Create a design system and component library for our whole company, with tooling, docs and governance
+Design a CI/CD platform for 300 engineers with monorepo builds, caching and progressive delivery
+Build a peer-to-peer file sync application like a private Dropbox, with conflict handling and encryption
+Plan how we get SOC 2 and ISO 27001 compliant, technically: what needs to change in our systems
+Design a sandboxing system to safely run untrusted user code in the browser and on the server
+Build a no-code workflow automation platform: visual editor, connectors, execution engine and scaling
+Design a sharding strategy for our 20 TB Postgres database and plan the cutover
+Architect a healthcare appointment platform from scratch for multiple clinics with scheduling, billing and records
+Plan the technical due diligence and integration of an acquired company's codebase into ours
+Design a fraud detection system for card payments, real-time scoring and model updates
+Rewrite our iOS and Android apps into a single cross-platform codebase
+Design a secure software supply chain: signed builds, SBOMs, provenance and dependency policies
+Create an internal developer platform so teams can self-serve environments, deploys and databases
+Design a consensus algorithm implementation for our replicated state machine
+Plan the architecture for a token-efficiency agent with a model router, a session monitor and an orchestrator that runs parallel subagents
+Design a smart contract system for a lending protocol, including the security model and audits
+Build a complete learning management system: courses, video, quizzes, grading, certificates, payments
+Architect a multi-region active-active setup for our main application
+Design the API platform strategy for the company: gateway, versioning, auth, developer portal, monetisation
+Migrate our data warehouse from Redshift to Snowflake and rebuild the transformation layer in dbt
+Plan the security hardening of our entire cloud environment after a breach
+Design an autonomous agent orchestration system that plans tasks, spawns workers and recovers from failures
+Build a browser-based IDE with a file system, terminal, language servers and collaborative editing
+Design a privacy-preserving analytics system with differential privacy
+Architect the backend for a social network: feeds, graph, messaging, notifications and moderation at scale
+Create a full CRM product from scratch for small businesses
+Plan the move of our whole org from Jenkins and VMs to GitHub Actions and containers
+Design a time-series database optimised for high write throughput and compression
+Design a robotics control software stack with real-time constraints and safety monitoring
+Build a complete banking core: accounts, transfers, interest, statements, regulatory reporting
+Plan an architecture to make our product work fully offline-first across web, desktop and mobile
+Design a large-scale web crawler that respects robots.txt and handles billions of pages
+Design the key management and secrets architecture for the whole company
+Rewrite our C++ rendering engine in Rust incrementally
+Design an AI coding assistant product end to end: model routing, context management, IDE plugins, billing and evaluation
+Architect a ride-sharing backend: dispatch, pricing, maps, payments and driver tracking
+Plan a long-term strategy to pay down our technical debt across 15 services while shipping features
+Design a content delivery and caching architecture for a news site with 50M daily readers
+Build a whole static analysis tool for our language that finds security bugs
+Design a voting system for a national election with verifiability and security
+Create the full architecture for a SaaS analytics product: ingestion SDKs, pipeline, storage, query engine and dashboards
+Plan how to migrate 2 PB of data between storage providers with integrity checks
+Design a multi-cloud Kubernetes platform with policy, networking and cost controls
+Design a distributed tracing system from scratch
+Build a complete ERP system for a manufacturing company
+Design an online exam proctoring platform including anti-cheating, privacy and scaling
+Plan the decomposition of our monolithic Rails app into domains and services over 18 months
+Design a real-time bidding ad exchange that handles 1M requests per second
+Design a cryptographic protocol for secure multi-party key recovery
+Architect a chat platform with end-to-end encryption, group calls and federation between servers
+Build a full genomics data processing pipeline that scales to thousands of samples
+Plan an entire hackathon-to-production path for a new product line, tech stack, team structure and milestones
+Design a hardware abstraction layer and firmware update system for our fleet of devices with secure boot
+Design a new storage engine for our product that replaces SQLite and supports sync
+Create a complete insurance claims platform with workflows, rules, documents and fraud checks
+Design a policy engine for fine-grained authorization across all our products, like a central permissions service
+Migrate our entire codebase from Python 2 to Python 3, 800k lines across 60 repos
+Plan the architecture and threat model for a password manager
+Design the system for a stock exchange's market data distribution with microsecond latency
+Build a full home automation platform with device integrations, rules, mobile app and voice control
+Design a mesh networking protocol for disaster areas without internet
+Plan the migration from our on-prem Oracle databases to Postgres in the cloud for 30 applications
+Design a scalable notification platform for all channels (push, email, SMS, in-app) with preferences and rate limits, used by every team
+Architect a digital twin platform for a factory with real-time simulation
+Design a new architecture for our product so customers can self-host it or use our cloud
+Build a modern replacement for our ticketing system, from requirements to deployment
+Design a blockchain-free system for verifiable academic credentials across universities
+Plan a complete re-platforming of our e-commerce site to headless commerce with a new CMS, search and checkout
+Design the entire backend for a fintech app: KYC, accounts, cards, transfers, fraud and compliance
+Create a whole open-source project from zero: a fast JSON database with a query language, CLI, docs and benchmarks
+Design an evaluation framework and infrastructure for comparing LLMs across hundreds of tasks at scale
+Architect a system that routes each user request to the cheapest capable model across providers, with fallbacks, budgets and monitoring
+Plan how to redesign our data model from scratch, the current one can't support the new product direction
+Design a federated learning system for hospitals that can't share raw data
+Build a game engine with an entity component system, physics, rendering and an editor
+Design the architecture for a global CDN edge compute platform
+Write the whole technical architecture document for our new product before we hire the team
+Design a multi-tenant database architecture where each enterprise customer can choose their region and encryption keys

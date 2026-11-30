@@ -1,0 +1,202 @@
+# Contrast groups: same topic, different difficulty. Groups are separated by a blank line.
+# Format: <tier> | <message>. A group always lands in the same train/val/test split.
+
+1 | Fix a typo in my React app's header
+2 | Add a contact form to my React app
+3 | My React app gets slower the longer it's open, find out why
+4 | Design a React app for a hospital network, from scratch, with offline support and audit trails
+
+1 | What is OAuth?
+2 | Add a "Login with Google" button using the auth library we already set up
+3 | Add Google and GitHub OAuth to our existing email/password login, with account linking
+4 | Design our company's identity platform: OAuth, SSO, MFA and permissions for all products
+
+1 | How do I write a SELECT with a WHERE clause?
+2 | Write a SQL query for the monthly active users count
+3 | Our reporting queries got 10x slower after the data doubled, find out why and fix them
+4 | Design the data warehouse and modelling layer for the whole company
+
+1 | What does docker build do?
+2 | Write a Dockerfile for this Flask app
+3 | Our Docker builds are slow and the images are huge across all 8 services, fix it
+4 | Plan our move from VMs to a containerised platform on Kubernetes for every team
+
+1 | Rename `cache` to `memo` in helpers.py
+2 | Add an in-memory cache to the get_user function
+3 | Add a Redis cache to the API with invalidation when data changes
+4 | Design a distributed caching layer for our global platform with consistency guarantees
+
+1 | What is a unit test?
+2 | Write unit tests for the `format_price` function
+3 | Our test suite is flaky in CI, find the root causes and fix them
+4 | Design the testing strategy and infrastructure for our whole engineering org
+
+1 | What's a websocket?
+2 | Add a websocket endpoint that echoes messages back
+3 | Add live chat to our existing app with websockets, persistence and read receipts
+4 | Build a chat platform from scratch for millions of users with federation and end-to-end encryption
+
+1 | Change the payment success message text
+2 | Add a refund button that calls the existing Stripe refund endpoint
+3 | Integrate Stripe subscriptions with plan upgrades, proration and webhooks in our app
+4 | Design a payments platform with a double-entry ledger, multiple providers and reconciliation
+
+1 | How do I read an environment variable in Node?
+2 | Move the hardcoded API keys in config.js into environment variables
+3 | Find every secret committed in this repo's history, rotate them and set up a secrets manager in the app
+4 | Design the secrets management and key rotation architecture for the whole company
+
+1 | What does `git merge` do?
+2 | Resolve the merge conflict in package.json
+3 | Our release branch has diverged from main for two months, merge them and fix everything that breaks
+4 | Design the branching, release and deployment strategy for 40 teams in a monorepo
+
+1 | What is a database migration?
+2 | Write a migration to add an `age` column to users
+3 | Split the `addresses` JSON column into its own table, migrate the data and update all the code
+4 | Plan the migration of our 30 TB database to a new schema with zero downtime
+
+1 | What does `async def` mean?
+2 | Make the `download_file` function async with aiohttp
+3 | Convert our whole Flask app to async, including the database layer, without breaking tests
+4 | Re-architect our backend for high concurrency, async I/O and horizontal scaling
+
+1 | How do I print a stack trace in Python?
+2 | Fix this IndexError, the traceback points to line 30 in parser.py
+3 | The parser crashes on about 1% of real files but never on our test files, investigate
+4 | Design a robust parsing framework for all the file formats our product will ever support
+
+1 | Center the login form on the page
+2 | Make the login page responsive on mobile
+3 | Redesign the frontend layout system so every page is responsive and accessible
+4 | Create a design system and frontend architecture for all our products
+
+1 | What is rate limiting?
+2 | Add a rate limit of 100 requests per minute to the public API using the middleware we have
+3 | Make the rate limiting work across 12 API instances behind the load balancer
+4 | Design a global rate limiting and quota system for our multi-region platform with per-customer plans
+
+1 | Explain what a Kubernetes Deployment is
+2 | Write a Deployment yaml for the worker container
+3 | Our pods restart under load with OOMKilled, find the cause and fix the resource config and the leak
+4 | Design our multi-cluster Kubernetes platform with policy, networking and cost controls
+
+1 | What does `console.error` do?
+2 | Add error logging to the upload handler
+3 | Errors are swallowed all over the frontend, add consistent error handling and reporting across the app
+4 | Design the observability strategy for our company: logs, metrics, traces, alerting and on-call
+
+1 | What is a CSV file?
+2 | Write a script that converts a CSV to JSON
+3 | The CSV importer drops rows with certain encodings and runs out of memory on big files, fix it
+4 | Build a data ingestion platform that handles CSV, JSON, Parquet and APIs at petabyte scale
+
+1 | What's the difference between authentication and authorization?
+2 | Add a check so only admins can see the /admin page
+3 | Add role-based permissions to every endpoint and every page in our app
+4 | Design a fine-grained authorization service used by all our products
+
+1 | What does `npm run build` do?
+2 | Add a build step to the GitHub Actions workflow
+3 | Our CI takes 40 minutes, cut it down without dropping any checks
+4 | Design the CI/CD platform for the whole company
+
+1 | How do I send an email in Python?
+2 | Send a welcome email when a user signs up, using our mailer
+3 | Emails sometimes go out twice and sometimes never, investigate the job queue and fix it
+4 | Design a notification platform for email, SMS and push used by every team
+
+1 | What is a search index?
+2 | Add a search box that filters the list by title
+3 | Add full-text search with Postgres to the products and articles, with ranking
+4 | Design a search engine for billions of documents with real-time indexing
+
+1 | What is end-to-end encryption?
+2 | Hash passwords with bcrypt instead of sha256 in the signup function
+3 | Encrypt the sensitive columns in the database and handle key rotation in the app
+4 | Design the end-to-end encryption protocol for our messaging product with multi-device support
+
+1 | What is a REST endpoint?
+2 | Add a DELETE /items/{id} endpoint
+3 | Version our API and keep old mobile clients working while we change the payloads
+4 | Design the public API platform: gateway, auth, versioning, developer portal and billing
+
+1 | What's a memory leak?
+2 | Fix the event listener that's never removed in Chart.tsx
+3 | The Node service's memory grows all day and gets restarted at night, find the leak
+4 | Design a memory-safe architecture for our real-time trading engine with strict latency targets
+
+1 | How do I add a column to a pandas DataFrame?
+2 | Write a pandas script that cleans this sales CSV and outputs totals by region
+3 | Our pandas pipeline takes 3 hours, make it fast and memory efficient
+4 | Design the analytics platform that replaces our pandas scripts for the whole company
+
+1 | Explain what a load balancer does
+2 | Add an nginx config that proxies /api to the backend
+3 | We get intermittent 502s from the load balancer, investigate
+4 | Design a multi-region active-active architecture with global load balancing and failover
+
+1 | What is a model router?
+2 | Write a function that picks Haiku for short prompts and Sonnet for long ones
+3 | Add a model router to our existing agent that classifies each request and logs the choice
+4 | Design an LLM routing platform across providers with budgets, fallbacks, evaluation and monitoring
+
+1 | What is a cron expression?
+2 | Add a cron job that cleans up old sessions every night
+3 | The scheduled jobs run twice when we have two server instances, fix it
+4 | Design a distributed job scheduler with exactly-once execution and leader election
+
+1 | What is an iOS push notification?
+2 | Show a toast in the app when a push notification arrives
+3 | Push notifications stopped arriving on iOS after the last release, find out why
+4 | Design a cross-platform mobile app architecture with offline sync, push and analytics from scratch
+
+1 | What does TypeScript's `any` type mean?
+2 | Replace the `any` types in api.ts with proper interfaces
+3 | Turn on strict mode for the whole TypeScript project and fix all the errors
+4 | Plan the migration of our 400k-line JavaScript codebase to TypeScript across all teams
+
+1 | What is a feature flag?
+2 | Hide the new checkout page behind a simple env-variable flag
+3 | Add a feature flag system with per-user targeting and an admin UI to our app
+4 | Design an experimentation platform with feature flags, A/B testing and statistics for all products
+
+1 | What is GDPR in one sentence?
+2 | Add a "delete my account" button that deletes the user row
+3 | Implement a full GDPR data export and deletion across every table and service in our app
+4 | Design our company's privacy and data governance architecture for GDPR, CCPA and HIPAA
+
+1 | What does `Promise.race` do?
+2 | Add a timeout to the fetch call using Promise.race
+3 | Requests occasionally hang forever in production and pile up, find out where
+4 | Design a resilient service communication layer with timeouts, retries, circuit breakers and backpressure
+
+1 | What is a game loop?
+2 | Make the player jump when you press space in my pygame game
+3 | Add enemies with pathfinding and a save system to my existing game
+4 | Build a multiplayer game engine and server from scratch
+
+1 | What is Terraform?
+2 | Write a Terraform file that creates one S3 bucket
+3 | Refactor our Terraform into modules and fix the drift between environments
+4 | Plan the whole cloud infrastructure for the company as code across three clouds
+
+1 | What does the `useContext` hook do?
+2 | Add a ThemeContext so components can read the current theme
+3 | Replace prop drilling across the app with a proper state management solution
+4 | Design the frontend architecture for a large app with micro-frontends owned by 10 teams
+
+1 | Explain what a webhook signature is
+2 | Verify the GitHub webhook signature in our handler
+3 | Build a webhook delivery system for our customers with retries, signing and logs inside our app
+4 | Design an event platform that delivers billions of webhooks per day reliably
+
+1 | What does a 429 status code mean?
+2 | Handle 429 responses from the OpenAI API with a retry and backoff
+3 | We hit provider rate limits constantly across our workers, add a shared queue and budgeting
+4 | Design a multi-provider LLM gateway with quotas, caching, fallbacks and cost controls
+
+1 | continue
+2 | continue with the tests for the parser
+3 | continue the refactor of the billing module across the remaining services
+4 | continue the architecture plan for the new platform, next do the data layer and security model

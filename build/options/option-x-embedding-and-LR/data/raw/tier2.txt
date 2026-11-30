@@ -1,0 +1,167 @@
+# Tier 2 (Sonnet): one clear feature or bug fix in one or two files, tests, routine refactors, scripts.
+# One message per line. "\n" inside a line is a newline in the message. Lines starting with # are comments.
+Add a `--verbose` flag to the CLI
+Write unit tests for `parse_date` in utils/dates.py
+Add a /health endpoint to the Flask app that returns {"status": "ok"}
+Fix this error, it happens when the list is empty:\n\nTraceback (most recent call last):\n  File "stats.py", line 14, in average\n    return sum(xs) / len(xs)\nZeroDivisionError: division by zero
+Write a Python script that renames all .jpeg files in a folder to .jpg
+Add pagination to the GET /users endpoint, page and page_size query params
+Refactor this function to use early returns instead of nested ifs
+Write a Dockerfile for this Node.js app
+Add input validation to the signup form: email must be valid and password at least 8 chars
+Write a GitHub Actions workflow that runs pytest on every push
+fix the failing test
+Add a dark mode toggle to the settings page, store the choice in localStorage
+Write a SQL query that returns the top 10 customers by total order value in 2025
+Convert this class component to a function component with hooks
+Add retry with exponential backoff to the `fetch_prices` function
+The login button does nothing when clicked, the onClick handler isn't wired up in LoginForm.tsx. Fix it
+Add a CSV export button to the reports table
+Write tests for the ShoppingCart class, cover add, remove and total
+Make the `send_email` function async
+Add a loading spinner while the dashboard data is fetching
+Parse the config from a YAML file instead of hardcoded values in config.py
+Write a bash script that backs up the postgres database to S3 every night
+Implement a simple LRU cache class in Python with get and put
+Add rate limiting to the /login route, 5 attempts per minute per IP
+Replace the for loop in process_orders with a list comprehension and add type hints to the file
+Add a `created_at` and `updated_at` timestamp to the Post model
+This regex doesn't match emails with a plus sign, fix it in validators.py
+Write a function that deep merges two dictionaries
+Add a 404 page to the Next.js app
+Write a pre-commit config with black, isort and flake8
+Fix the off-by-one error in the pagination helper, the last page is always missing
+Add sorting by column to the table component
+Write a Makefile with install, test, lint and run targets
+Add logging to the payment webhook handler so we can see each event type
+Create a React hook `useDebounce` and use it in the search box
+Write a script to find duplicate files in a directory by hash
+Add a confirmation dialog before deleting a project
+Our date shows as UTC but should show in the user's local time on the profile page
+Write a Go HTTP handler that accepts a JSON body and validates required fields
+Add an index to the orders table on customer_id and write the migration
+Mock the external API in the tests for weather_service.py
+Implement a `slugify` function and use it when creating new blog posts
+Add a "remember me" checkbox to the login form
+Write a Python CLI with argparse that converts CSV to JSON
+Add a search filter to the products list that filters by name as you type
+Fix the CSS so the sidebar doesn't overlap the content on mobile
+Write a function to validate a credit card number using the Luhn algorithm
+Add a progress bar to the file upload component
+Write integration tests for the /orders API using the test client
+The app crashes with KeyError: 'email' when a user signs up with Google. The Google payload uses 'mail'. Handle both
+Add a docker-compose file with the app, postgres and redis
+Write a script that reads a log file and counts errors per hour
+Add Prettier and ESLint config to the frontend
+Implement a rate limiter class using the token bucket algorithm
+Add soft delete to the Comment model
+Write a cron job script that deletes temp files older than 7 days
+Add OpenAPI docs to the FastAPI routes in routes/items.py
+Make the navbar sticky and collapse into a hamburger menu on small screens
+Write a function that chunks a list into batches of N
+Fix: the "Save" button stays disabled after the form is valid. The validation state isn't updated in onChange
+Add caching with functools.lru_cache to the expensive `compute_score` function and test it
+Write a Rust function that reads a file and counts word frequencies
+Add an `is_active` filter to the admin users list
+Turn these hardcoded strings in the header component into i18n keys
+Write a migration that adds a nullable `phone` column to users
+Add a `/version` endpoint that returns the git commit hash
+Write a test that checks the API returns 401 without a token
+Add email notifications when a new comment is posted on your post
+Replace `requests` with `httpx` in api_client.py
+Implement binary search and write tests for it
+Add a reset password form that calls the existing /reset endpoint
+Write a script to bulk-resize images to 800px wide
+Add a `--dry-run` option to the deploy script
+Refactor the long `handle_request` function into smaller helper functions
+Fix the memoization in this component, it re-renders on every keystroke because the callback isn't wrapped in useCallback
+Add a tooltip to the info icons in the settings page
+Write a Python dataclass for an Invoice with validation in __post_init__
+Write a function that converts a nested dict to a flat dict with dot keys
+Add a GitHub issue template for bug reports
+Add basic auth to the internal metrics endpoint
+Write a SQL query to find users who signed up but never placed an order
+Implement the `toString` method for the Matrix class
+Add a "copy to clipboard" button next to the API key field
+Make the `User` model serializable to JSON and add a test
+Write a k8s Deployment and Service yaml for the api container
+Fix the timezone bug in `next_business_day`, it uses naive datetimes
+Add a max length of 280 characters to the post textarea and show a counter
+Write a TypeScript type guard for the ApiResponse union type
+Add a command to the CLI that lists all saved profiles
+Create a seed script that fills the dev database with 50 fake users
+Add unit tests for the `Money` class rounding behaviour
+Implement a simple markdown-to-HTML converter for headings, bold and links
+Write a script that pings a list of URLs and reports which are down
+Add a "last seen" field to the user profile and update it on login
+Fix the N+1 query in the posts list view by using select_related
+Implement infinite scroll on the feed page using the existing paginated API
+Write a function to parse ISO 8601 durations like PT1H30M
+Add a `.env` loader with python-dotenv and read the DB URL from it
+Write a GitHub Action that builds and pushes a Docker image on tag
+Add a debounce to the window resize handler in Chart.tsx
+Add server-side validation for the contact form in contact.py
+Write a function that returns the n most common words in a text, ignoring stopwords
+The progress percentage goes above 100% when the upload finishes early. Clamp it
+Add a modal that shows the full image when you click a thumbnail
+Write a Java method to reverse a linked list and a JUnit test for it
+Implement a `retry` decorator with a max attempts argument
+Add a favicon and meta description to the landing page
+Write a script to migrate data from a JSON file into SQLite
+Add an `--output` option so the report can be written to a file instead of stdout
+Fix the CORS error when the frontend calls the API on localhost:3000
+Add keyboard shortcuts: Ctrl+S saves, Esc closes the modal
+Write a C function that checks if a string is a palindrome
+Add a "sort by date" option to the blog list
+Rewrite this shell script in Python so it works on Windows
+Add a webhook endpoint that verifies the Stripe signature header and logs the event
+Write a validation schema with zod for the create-project form
+Add a column chart of monthly signups to the admin dashboard using the existing chart library
+Write tests for the edge cases in `split_name`: empty, single name, three names
+Implement a `Stack` class with push, pop, peek and is_empty
+Add a timeout to the database connection in db.py
+The csv export puts commas inside quoted fields wrong, use the csv module instead of string joins
+Add a `Makefile` target that runs the app in docker
+Make the error responses in the API consistent: {"error": message, "code": code}
+Write a function that generates a random secure password of given length
+Add a filter by tag to the notes app sidebar
+Implement the `__eq__` and `__hash__` methods for the Point class
+Add a scheduled job that sends a weekly summary email using the existing mailer
+Fix the flex layout so the footer stays at the bottom of the page
+Write a script that converts all tabs to spaces in the src folder
+Add a breadcrumb component to the docs pages
+Write a GraphQL resolver for `user(id)` using the existing UserRepository
+Add an endpoint to upload an avatar image and save it to the uploads folder with a size limit
+Write a PowerShell script that zips the build folder with the date in the filename
+Add an "undo" for the last delete in the todo list
+Add unit tests for the tax calculation in checkout.py, there are none right now
+Make the API return 422 with field errors instead of 500 when validation fails
+Implement a simple event emitter class in TypeScript
+Add a word count to the editor status bar
+Write an awk one-liner... actually a small python script that sums the 3rd column of a TSV
+Add a "Download as PDF" button to the invoice page using the pdf library we already have
+Fix the test that fails because it depends on the current date, freeze time
+Add a select all checkbox to the email list
+Write a Python function that validates a UK postcode
+Add a health check to the docker-compose service for postgres
+Implement a `groupBy` utility function with tests
+Convert the callbacks in fileReader.js to async/await
+Write a SQL view that shows monthly revenue per product
+Add a "share" button that copies the current URL
+Add structured JSON logging to the worker using the standard logging module
+Write a function to compute the Levenshtein distance between two strings
+Fix the bug where the counter resets when you switch tabs, keep the state in the parent
+Make the CLI read the API key from an environment variable instead of a flag
+Add a CHANGELOG generator script that reads git tags
+Implement a basic tic-tac-toe game in the terminal in Python
+Add a tests folder with pytest fixtures for a temporary database
+Add an "Archived" status to tasks and a filter for it
+make the search case insensitive
+Write a regex and a function that extracts all URLs from a text
+Fix the image aspect ratio on the cards, they are stretched
+Add an endpoint that returns the 5 most recent orders for the logged-in user
+Write a script to send a Slack message when the nightly job fails
+Add form field for a birth date with a date picker
+Write a test for the `retry` decorator using a mock that fails twice then succeeds
+add a button to clear all completed todos
+Implement the "forgot password" email using the existing token generator and mailer

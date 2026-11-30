@@ -1,0 +1,199 @@
+# Tier 1 (Haiku): lookups, explanations, one-spot edits, single commands.
+# One message per line. "\n" inside a line is a newline in the message. Lines starting with # are comments.
+What does git rebase do?
+Fix the typo in the README title, it says "Instalation"
+what's the difference between let and const in javascript
+How do I undo my last git commit but keep the changes?
+Rename the variable `usr` to `user` in utils.py
+What does the `-r` flag do in `pip install -r requirements.txt`?
+Explain what this regex does: ^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$
+bump the version in package.json to 2.3.1
+How do I list all running docker containers?
+What's the syntax for a list comprehension with an if/else in Python?
+Change the default port in config.yaml from 8080 to 3000
+what does `async` mean in python
+Write a commit message for these changes
+How do I check which node version I have installed?
+Add a newline at the end of main.go
+What is the difference between a process and a thread?
+can you explain what a closure is in JS
+Convert this JSON to YAML:\n{"name": "api", "replicas": 3, "port": 8080}
+How do I delete a local branch in git?
+What does HTTP status 409 mean?
+Remove the unused import of `os` in app.py
+how to center a div with flexbox
+What does `useEffect` with an empty dependency array do?
+Fix the spelling mistake in the error message on line 42 of auth.ts ("Unauthroized")
+How do I create a virtual environment in Python?
+What's the command to see the git log as a one-line graph?
+Explain what `*args` and `**kwargs` mean
+Change the button color in styles.css from blue to #2563eb
+What does the `?` operator do in Rust?
+how do i exit vim
+What is a foreign key?
+Add `.env` to the .gitignore
+What does `npm ci` do differently from `npm install`?
+Explain this error: TypeError: Cannot read properties of undefined (reading 'map')
+Rename the function getdata to getData in api.js
+How do I find which process is using port 5432?
+What's the difference between `==` and `is` in Python?
+Update the copyright year in the footer to 2026
+What does `SELECT DISTINCT` do?
+What is the time complexity of looking up a key in a hash map?
+How do I squash my last 3 commits?
+Explain what a Kubernetes pod is
+Set `strict: true` in tsconfig.json
+what does `chmod 755` mean
+How do I print the current working directory in Python?
+What's the difference between PUT and PATCH?
+Fix the indentation in this function, it's mixing tabs and spaces
+What is a race condition? Short answer please
+Change the log level from DEBUG to INFO in settings.py
+How do I install a specific version of a package with pip?
+What does `git stash pop` do?
+Explain the difference between `map` and `forEach`
+What does the `final` keyword mean in Java?
+Add a docstring to the `calculate_total` function
+How do I see the environment variables in PowerShell?
+What does `Optional[str]` mean in a type hint?
+Make the title in index.html say "Token Optimizer" instead of "My App"
+What is CORS?
+How do I revert a file to the version from the last commit?
+What's the default branch name in git these days, master or main?
+Explain what this line does: `const { data, error } = await supabase.from('users').select('*')`
+Change `print` to `logging.info` on line 17
+What does `docker-compose up -d` do?
+What's a good name for a function that checks if a user is an admin?
+Format this SQL so it's readable: select id,name,email from users where active=1 and created_at>'2025-01-01' order by name
+What is the difference between a list and a tuple in Python?
+How do I tail a log file in real time?
+Remove the console.log on line 88 of Dashboard.tsx
+What does `export default` do?
+how many bytes is an int in C
+What does `git cherry-pick` do?
+Explain what `__init__.py` is for
+Fix the broken link in docs/setup.md, it points to /instal instead of /install
+What's the difference between `git fetch` and `git pull`?
+How do I make a POST request with curl?
+What does `O(n log n)` mean?
+Turn this into a bullet list for the README: install deps, copy .env.example to .env, run the server
+What's the keyboard shortcut to format code in VS Code?
+Change the timeout constant from 30 to 60 seconds
+What is a JWT?
+How do I check disk space on Linux?
+Explain what `yield` does in Python
+Rename the file `helpers.js` to `utils.js` and update the one import that uses it
+What does `nil` mean in Go?
+How do I write a for loop in bash that goes from 1 to 10?
+What is an index in a database and why does it help?
+Uncomment the line that enables CORS in server.js
+What does the `static` keyword do in C#?
+explain what this does\n\nfor i, v := range items {\n    fmt.Println(i, v)\n}
+How do I convert a string to an int in JavaScript?
+What does `sudo !!` do?
+Add a `.editorconfig` with 2-space indentation
+What's the difference between unit tests and integration tests?
+How do I see what changed in my last commit?
+What does `pd.merge` do in pandas?
+Fix the typo in the variable name `recieve_message` everywhere it appears in this one file
+What is a Python decorator, in one paragraph?
+How do I set an environment variable in bash?
+What does `HEAD~1` mean in git?
+Explain this TypeScript type: `Record<string, number[]>`
+Change the font size of h1 to 2rem
+What is idempotency?
+How do I get the length of an array in Go?
+What does the `-it` flag mean in `docker run -it`?
+Explain what `.then()` does on a promise
+What's the command to run only one test file with pytest?
+Add the MIT license header to the top of main.py
+What is a mutex?
+How do I check if a key exists in a Python dict?
+What does `EXPOSE` do in a Dockerfile?
+what is the difference between null and undefined
+Delete the commented-out block at the bottom of routes.py
+What does `kubectl get pods -n kube-system` show?
+What is semantic versioning?
+How do I pretty print JSON in the terminal?
+Make the error message more friendly: "ERR 500" -> "Something went wrong, please try again"
+What is the GIL in Python?
+How do I rename a git branch?
+What does `git blame` do?
+Explain what `memo` does in React
+How do I read a file line by line in Python?
+Add type hints to this function:\ndef add(a, b):\n    return a + b
+What is the difference between `SELECT *` and selecting specific columns?
+What's `.gitkeep` for?
+Change the API base URL in .env.example to https://api.example.com
+How do I clear the npm cache?
+What does `reduce` do in JavaScript?
+What does `pub` mean in Rust?
+What is a webhook?
+Swap the order of the two buttons in the footer
+What does `git reset --hard` do? Is it dangerous?
+How do I install Python packages from a requirements file?
+What is the difference between `let` and `var`?
+Explain what this cron expression means: 0 3 * * 1
+How do I comment out multiple lines in Python?
+Change `==` to `===` on line 12 of validate.js
+What is a monorepo?
+How do I see all git remotes?
+What does `__name__ == "__main__"` mean?
+What are the HTTP methods and what is each one for, briefly?
+What is an ORM?
+Fix this one line, it should be `>=` not `>`: `if age > 18:`
+How do I check the Python version from inside a script?
+What does `tsc --noEmit` do?
+Explain what `defer` does in Go
+What is a REST API?
+How do I kill a process by name on Windows?
+Add a "Contributing" heading to the README
+What does `git diff --staged` show?
+What is the difference between `margin` and `padding`?
+Translate this error message to plain English: ECONNREFUSED 127.0.0.1:5432
+How do I make a string lowercase in Python?
+What is lazy loading?
+Change the default value of `retries` from 3 to 5
+What does `set -e` do in a bash script?
+what is a docker volume
+Explain what `git rebase -i` is for
+How do I upgrade pip?
+What's a .pyc file?
+Change the placeholder text in the search input to "Search projects..."
+What is dependency injection, briefly?
+How do I open the current folder in VS Code from the terminal?
+What does `Array.prototype.includes` return?
+What does the `@property` decorator do?
+Fix the alt text on the logo image, it's empty
+What is a 502 Bad Gateway error?
+How do I count lines in a file in bash?
+Write the git command to push a new branch and set upstream
+What does `useState` return?
+Explain the difference between `async/await` and promises
+What is a primary key?
+How do I check which branch I'm on?
+continue
+thanks, now just rename that test to test_parse_empty_string
+What's an enum?
+What does `go mod tidy` do?
+Add a short comment above this function explaining it returns the user's full name
+What is a CDN?
+How do I make a script executable?
+What is the difference between stack and heap memory?
+Replace the hardcoded "localhost" on line 5 with the HOST env variable
+What does `lru_cache` do?
+What is Big O notation?
+How do I check if a file exists in Python?
+What does `cargo build --release` do?
+Explain what a Promise.all does
+what does this mean: "fatal: not a git repository"
+Sort the keys in this JSON alphabetically: {"zeta": 1, "alpha": 2, "mid": 3}
+What is a lambda function in Python?
+How do I see the size of a folder on macOS?
+What does `NOT NULL` do on a column?
+Change the README badge from Travis to GitHub Actions
+What is TLS?
+How do I install a global npm package?
+What does `ls -la` show?
+Explain what `git merge --no-ff` does
+What does the `readonly` modifier do in TypeScript?

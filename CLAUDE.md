@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project status
 
-This is a solo capstone project (a token-efficiency agent) that is still in the **planning and research stage**. No code, dependencies, build, lint or test setup exists yet. When code is added, put its setup and run commands here and in the README. The capstone requires a Python UI (Streamlit or Flask), deployed on Render, Railway or HuggingFace Spaces.
+This is a solo capstone project (a token-efficiency agent) that is still in the **planning and research stage**. There's no production code yet. Draft code for each design option lives in that option's own folder under `build/options/<option>/` (with its own `README.md` holding setup, run and test commands), never at the repo root. The first one is `build/options/option-x-embedding-and-LR/`: a working router, its dataset, trained models and tests. A shared virtual environment is at `.venv/` in the repo root (Python 3.12). Once an option is chosen and code moves out of `build/options/`, put its setup and run commands here and in the README. The capstone requires a Python UI (Streamlit or Flask), deployed on Render, Railway or HuggingFace Spaces.
 
 Remote: https://github.com/davistrash425-source/capstone-token-manager (branch `main`). The local folder is named `capstone-token-optimizer`, but the repo is `capstone-token-manager`.
 
