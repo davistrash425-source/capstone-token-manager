@@ -30,4 +30,12 @@ Sprint order: train the routing model, then the scoring model, then build the ro
 
 ## Repo conventions
 
+- **Label everything Claude writes in David's documents.** This covers `PLAN.md`, `README.md`, `build/` and `docs/`. Any text Claude adds must start with `**Claude:**` and end with a trailing backslash (a Markdown line break), exactly like this:
+
+  ```
+  **Claude:** blah blah blah...\
+  ```
+
+  Never present Claude's words as David's. Files Claude writes entirely by itself, such as `CLAUDE.md` and `HANDOFF.md`, don't need the label.
+
 - `.gitattributes` marks PDFs and images as binary so Windows line-ending conversion can't corrupt them. Add a line there for any new binary type.
