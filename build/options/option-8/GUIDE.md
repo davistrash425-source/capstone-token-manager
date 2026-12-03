@@ -24,6 +24,23 @@ Added after David found Stage 0 Task 4 too hard: it asked for a dataclass, type 
 7. **Checkpoint in his own words.** If he can only copy a result, the stage isn't done.
 8. **When he says "too hard", that is the plan's fault, not his.** Re-split the task, and add the missing lesson.
 
+### Lesson format (added 2026-12-03)
+
+David tried a session whose teaching he didn't like: it **didn't teach enough** and left him **unclear what to do**. Every new step has these two parts, under these headings, in this order:
+
+**Learn**
+- What the idea is, in plain words.
+- Why this project needs it, and where it sits in the pipeline (what came before, what uses it next).
+- How it works, traced through a small example with real values going in and coming out.
+- The mistake people usually make with it.
+
+**Do**
+- Numbered actions, each naming the exact file, what to write there (function name, inputs, output) and the command to run.
+- The output to expect, including which failures are expected.
+- "Done when:" one line.
+
+Teach fully in **Learn**; keep **Do** short and unambiguous, with no explanation mixed into it. Quizzes don't replace teaching, and a skeleton with blanks doesn't replace saying what the task is.
+
 **Python project skills are taught on the side.** David knows basic Python but hasn't built a real project. These come up as the build needs them, with a short explanation of what it is and why, not as a separate topic:
 
 | Skill | Where it first comes up |
