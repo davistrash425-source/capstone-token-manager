@@ -12,7 +12,7 @@
 - `scripts/explore_data.py`; `pyproject.toml` (editable install); `data/messages.jsonl` + `data/RUBRIC.md` (773 rows, 549/112/112, 0 leaky groups, copied from the Option 2 commit 21ad709).
 - `pytest`: 10 passing (2026-12-03).
 
-**In progress: Step 2c-2 (assigned, not started)**
+**In progress: Step 2c-2 (assigned, not started; reminded David again on 2026-12-03, work happens in the main checkout on `main`)**
 David writes, tests first:
 1. `tests/test_features.py`: `build_table([{"message": "What is git?", "tier": 1}])` returns `([[3, 0, 1]], [1])`.
 2. A second test: on the train rows, `X` and `y` have 549 entries and each row of `X` has 3 numbers.

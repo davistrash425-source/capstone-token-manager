@@ -22,6 +22,8 @@ The current target user is anyone that uses Claude Code, Codex or OpenCode. That
 
 There are two relatively separate technologies to this tool: context manager and model router. There two will use each other's methods within the orchestrator but will be built separately. The orchestrator uses both technologies to create maximum efficiency. Each separate technologies should be able to work separately.
 
+**Claude:** The context manager also uses the model router on its own, outside the orchestrator: mid-session it can check whether the current model still fits the work, suggest a switch, and use the router to pick the new model (see Stage 3 below).\
+
 ### Model Router
 
 ---
@@ -92,6 +94,13 @@ def score_sessions(messages)
 - if the score is is medium ```if score > 0.5 and score < 0.85```, then it will suggest to switch sessions but the program will inject context.
 - if the score is high ```if score >= 85```, then the program will suggest to switch session completely, the question is unrelated. Example: the conversation is about a specific web application, and the user just asked about making pickle salad.
 
+**Claude:** **Stage 3:** Model check. The context manager can also call the model router mid-session, so the session isn't locked to the model the first message needed. Subject to change:\
+7. When the user sends a message (every message, every few messages, or only when the message looks like a new task), the program calls `checkModel(messages[current], current_model)`. This runs the model router on the message and compares the tier it picks with the current model's tier.\
+8. If the tiers match, or the router's confidence is below a threshold (for example 0.7), nothing happens.\
+9. If the router picks a different tier with enough confidence, the program suggests switching models: down a tier when the work has become simpler (saves money), up a tier when it has become harder (avoids failed attempts that waste tokens). If the user accepts, the program calls `setModel()` with the router's choice.\
+10. When the Stage 2 score suggests switching sessions (score > 0.5), the router also picks the model for the new session from the message that triggered the switch, the same way as Stage 1.\
+Gotcha: switching models mid-session throws away the prompt cache, so the new model rereads the whole conversation at full price. A mid-session downgrade only pays off if enough of the session is left, which is another reason to pair a model switch with a session switch when the score allows it.\
+
 
 
 ### Orchestrator
@@ -107,6 +116,8 @@ The orchestrator is the culmination of these two technologies into one workflow:
 5. The orchestrator creates the subagent sessions with a give task and calls ```setModel(task)```
 6. Each agent will be running the context manager, every time that the the score is actionable, the agent calls the orchestrator, the orchestrator then decides the best course of action
 
+**Claude:** This includes Stage 3 model-switch suggestions: a subagent reports them to the orchestrator, which decides whether to switch that subagent's model.\
+
 ### Agent Tools:
 
 ---
@@ -118,6 +129,7 @@ The orchestrator is the culmination of these two technologies into one workflow:
 - getMessageNumber() -> returns what number message this is.
 - chooseModel(getUserPrompt(if getMessageNumber())) -> this runs the the router model
 - scoreSession(messages) -> takes in all the user messages and scores if it can move to a new session. High score, the more likely it is that you can safely move.
+- **Claude:** checkModel(message, current_model) -> runs the router model on a mid-session message and returns a suggested model if the router picks a different tier with enough confidence, otherwise nothing.\
 - startOrchestration(task) -> 
     1. Choose orchestrator model
     2. Orc creates plan engineered for parallel work
