@@ -1,6 +1,7 @@
 from sklearn.linear_model import LogisticRegression # This is a logistic regression library
 from router8.data import load_rows, rows_in_split # functions to import the data
-from router8.features import build_table # build table ex: [ [x,y], [x,y] ]
+from router8.features import build_table # build table ex: X = [[1,2,3],[2,3,4]]
+                                         #                 y = [1,3]
 from router8.metrics import accuracy, mean_abs_error, under_routing_rate, over_routing_rate # imports the metrics functions
 import joblib
 from pathlib import Path
