@@ -1,7 +1,7 @@
-from sklearn.linear_model import LogisticRegression
-from router8.data import load_rows, rows_in_split
-from router8.features import build_table
-from router8.metrics import accuracy, mean_abs_error, under_routing_rate, over_routing_rate
+from sklearn.linear_model import LogisticRegression # This is a logistic regression library
+from router8.data import load_rows, rows_in_split # functions to import the data
+from router8.features import build_table # build table ex: [ [x,y], [x,y] ]
+from router8.metrics import accuracy, mean_abs_error, under_routing_rate, over_routing_rate # imports the metrics functions
 import joblib
 from pathlib import Path
 
@@ -21,17 +21,22 @@ def main():
     train_rows = rows_in_split( load_rows(), "train" )
     val_rows = rows_in_split( load_rows(), "val" )
     
+    # building the tables for training and validation
     X_train, y_train = build_table(train_rows)
     X_val, y_val = build_table(val_rows)
     
+    # creates an lr model and fits it to the data
     model = LogisticRegression(max_iter=1000)
     model.fit( X_train, y_train )
+    
+    # creates a path to the file where the model will be stored and stores it there
     MODEL_PATH.parent.mkdir(exist_ok=True)
     joblib.dump(model, MODEL_PATH)
-    y_pred_train = model.predict(X_train)
-    y_pred = model.predict(X_val)
-    y_pred_conf = model.predict_proba(X_val)
-    y_baseline = [1] * len(y_pred)
+    
+    y_pred_train = model.predict(X_train) # predicts y using training data training data
+    y_pred = model.predict(X_val) # predicts y using validation data, not trained on
+    y_pred_conf = model.predict_proba(X_val) # returns the four probabilities for each four option tiers
+    y_baseline = [1] * len(y_pred) # creates a base line array where every value is [1]
 
     for i in range(5):
         row = val_rows[i]
