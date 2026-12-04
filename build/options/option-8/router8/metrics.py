@@ -29,6 +29,13 @@ def under_routing_rate(y_true, y_pred):
             under_count += 1
     return under_count/len(y_true)
 
+def print_metrics( title: str, x, pred ):
+    print(f"------{title}------")
+    print(f"Accuracy: {accuracy(x, pred):.3f}")
+    print(f"MAE: {mean_abs_error(x, pred):.3f}")
+    print(f"Under rate: {under_routing_rate(x, pred):.3f}")
+    print(f"Over rate: {over_routing_rate(x, pred):.3f}")
+
 def main():
     y_true = [1, 2, 3, 4]
     y_pred = [1, 2, 4, 4]
