@@ -2,10 +2,12 @@ from dataclasses import dataclass
 import joblib
 from pathlib import Path
 from router8.features import message_features
+from router8.policy import pick_tier
+import numpy as np
 
 HERE = Path( __file__ ).resolve().parent
 ROOT = HERE.parent
-MODEL_PATH = ROOT / "models" / "lr_features.joblib"
+MODEL_PATH = ROOT / "models" / "ordinal_features.joblib"
 MODEL = joblib.load(MODEL_PATH)
 
 MODEL_NAMES = {
@@ -26,7 +28,10 @@ def route(message:str) -> RouteResult:
     features = message_features(message)
     table = [list(features.values())]
     
-    pred = MODEL.predict ( table )
-    conf = MODEL.predict_proba( table )
+    threshold = 0.45
     
-    return RouteResult( int(pred[0]), MODEL_NAMES[pred[0]], float(max(conf[0])) )
+    conf_s = MODEL.predict_proba( np.array(table) )
+    
+    tier = pick_tier(conf_s[0], threshold)
+    
+    return RouteResult( tier, MODEL_NAMES[tier], conf_s[0][tier-1] )
