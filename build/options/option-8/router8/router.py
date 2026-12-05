@@ -9,6 +9,7 @@ HERE = Path( __file__ ).resolve().parent
 ROOT = HERE.parent
 MODEL_PATH = ROOT / "models" / "ordinal_features.joblib"
 MODEL = joblib.load(MODEL_PATH)
+THRESHOLD = 0.45
 
 MODEL_NAMES = {
     1: "haiku",
@@ -28,10 +29,8 @@ def route(message:str) -> RouteResult:
     features = message_features(message)
     table = [list(features.values())]
     
-    threshold = 0.45
-    
     conf_s = MODEL.predict_proba( np.array(table) )
     
-    tier = pick_tier(conf_s[0], threshold)
+    tier = pick_tier(conf_s[0], THRESHOLD)
     
-    return RouteResult( tier, MODEL_NAMES[tier], conf_s[0][tier-1] )
+    return RouteResult( tier, MODEL_NAMES[tier], float(conf_s[0][tier-1]) )
