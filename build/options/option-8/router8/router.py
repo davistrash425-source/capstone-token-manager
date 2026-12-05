@@ -5,6 +5,8 @@ from router8.features import message_features
 from router8.policy import pick_tier
 import numpy as np
 
+# tamara's computer test
+
 HERE = Path( __file__ ).resolve().parent
 ROOT = HERE.parent
 MODEL_PATH = ROOT / "models" / "ordinal_features.joblib"
