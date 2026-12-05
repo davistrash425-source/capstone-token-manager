@@ -6,6 +6,7 @@ from router8.policy import pick_tier
 import numpy as np
 
 # tamara's computer test
+# do we  like chiken?
 
 HERE = Path( __file__ ).resolve().parent
 ROOT = HERE.parent
