@@ -2,21 +2,13 @@ from sklearn.linear_model import LogisticRegression # This is a logistic regress
 from router8.data import load_rows, rows_in_split # functions to import the data
 from router8.features import build_table # build table ex: X = [[1,2,3],[2,3,4]]
                                          #                 y = [1,3]
-from router8.metrics import accuracy, mean_abs_error, under_routing_rate, over_routing_rate # imports the metrics functions
+from router8.metrics import print_metrics
 import joblib
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 MODEL_PATH = ROOT / "models" / "lr_features.joblib"
-
-def print_metrics( title: str, x, pred ):
-    print(f"------{title}------")
-    print(f"Accuracy: {accuracy(x, pred):.3f}")
-    print(f"MAE: {mean_abs_error(x, pred):.3f}")
-    print(f"Under rate: {under_routing_rate(x, pred):.3f}")
-    print(f"Over rate: {over_routing_rate(x, pred):.3f}")
-    
 
 def main():
     train_rows = rows_in_split( load_rows(), "train" )
