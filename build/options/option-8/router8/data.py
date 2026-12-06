@@ -4,6 +4,7 @@ import json
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 DATA_PATH = ROOT / "data" / "messages.jsonl"
+NVIDIA_PATH = ROOT / "data" / "nvidia_features.jsonl"
 
 def load_rows(path=DATA_PATH):
     data = []

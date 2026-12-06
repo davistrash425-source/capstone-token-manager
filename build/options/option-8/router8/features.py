@@ -14,3 +14,12 @@ def build_table( rows ):
         y.append( row["tier"] )
         
     return X, y
+
+def build_nvidia_table( rows ):
+    X = []
+    y = []
+    for row in rows:
+        X.append(list(row["features"].values()))
+        y.append(row["tier"])
+        
+    return X, y
