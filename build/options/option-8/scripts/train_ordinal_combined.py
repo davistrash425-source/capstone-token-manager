@@ -18,6 +18,7 @@ def main():
     hand_rows_val = rows_in_split(load_rows(), "val")
     
     assert [r["id"] for r in nv_rows_train] == [r["id"] for r in hand_rows_train]
+    assert [r["id"] for r in nv_rows_val] == [r["id"] for r in hand_rows_val]
     
     X_nv_train, y_nv_train = build_nvidia_table(nv_rows_train)
     X_nv_val, y_nv_val = build_nvidia_table(nv_rows_val)
