@@ -14,8 +14,8 @@ def test_route_is_valid():
     assert result.model == MODEL_NAMES[result.tier]
     
 def test_ord_thresh():
-    assert route("fix this typo").confidence == pytest.approx(0.566, abs=0.001)
-    assert route("add a login page to my app and connect it to the database with tests please").confidence == pytest.approx(0.327, abs=0.001)
+    assert route("fix this typo").confidence == pytest.approx(0.679, abs=0.001)
+    assert route("add a login page to my app and connect it to the database with tests please").confidence == pytest.approx(0.365, abs=0.001)
     
 def test_ord_tier():
     assert route("fix this typo").tier == 1

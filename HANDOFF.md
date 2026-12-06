@@ -1,4 +1,4 @@
-**Status: in progress** (updated 2026-12-03)
+**Status: in progress** (updated 2026-12-05)
 
 **Goal:** Guide David through building Option 8 (multi-head encoder → ordinal LR router) in `build/options/option-8/`. Claude teaches and reviews; **David writes the code**.
 
@@ -22,10 +22,9 @@
 
 David chose under-routing as the main metric with a limit on over-routing. Claude proposed the limit of 0.25; he hasn't objected or explicitly confirmed it.
 
-**In progress: 2d cost knob.** David has just understood the threshold idea (after three explanations; the slider widget did it). Rule: start at tier 1 and go up for each `P(tier >= k)` above the threshold; same as "the tier where the cumulative probability first reaches 1 - threshold".
-- Open check he was asked: probabilities [0.5, 0.3, 0.1, 0.1] at threshold 0.15 → which tier? (3)
-- Then, tests first: `tests/test_policy.py` calls `pick_tier([0.5,0.3,0.1,0.1], t)` for t = 0.6, 0.4, 0.15, 0.05 expecting 1, 2, 3, 4. Then `router8/policy.py`: `tier = 1`; for k in 1, 2, 3: if `sum(probs[k:]) > threshold`, add 1. Not started (no files yet).
-- After that: try several thresholds on val, pick the lowest under-routing within the over-routing limit; switch `route()` to the ordinal model + `pick_tier`; then 2e (NVIDIA classifier) and 2f.
+**2d finished in code (checked 2026-12-05, 19 tests pass).** `router8/policy.py` (`pick_tier`), `scripts/tune_threshold.py`, `route()` now uses the ordinal model with `THRESHOLD = 0.45` and confidence `probs[tier - 1]`. Val sweep: 0.45 gives over 0.223, under 0.250 (0.40 gives over 0.277, past the 0.25 limit).
+
+**In progress:** 2d checkpoint. David was asked to explain in their own words: (1) why a higher threshold lowers over-routing and raises under-routing, (2) why 0.45 rather than 0.2, (3) why the threshold is tuned on val, not test. Next: 2e (NVIDIA classifier), starting with Learn and a scratchpad dry run.
 
 **Gotchas**
 - mord needs `np.array` for X and y (also the one-row table in `route()`); a list gives `'list' object has no attribute 'min'`. Its `OptimizeWarning` is harmless.
