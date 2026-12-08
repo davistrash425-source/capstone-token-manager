@@ -37,3 +37,21 @@ def nvidia_features(text):
         features[target] = float((probs*weight_map).sum() / data["divisor_map"][target])
         
     return features
+
+def nvidia_task_type(text):
+    enc = tokenizer(text, return_tensors="pt")
+    
+    with torch.no_grad():
+        out = backbone( input_ids=enc["input_ids"], attention_mask=enc["attention_mask"] )
+    pooled = out.last_hidden_state.mean(dim=1)
+    
+    W = model_weights["head_0.fc.weight"]
+    bias = model_weights["head_0.fc.bias"]
+    score = pooled @ W.T + bias
+    probs = torch.softmax(score, dim=1)
+
+    task_types = {}
+    for i in range(len(data["task_type_map"])):
+        task_types[data["task_type_map"][f"{i}"]] = float(probs[0][i])
+
+    return task_types
