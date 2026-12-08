@@ -1,43 +1,47 @@
-**Status: in progress** (updated 2026-12-05)
+**Status: in progress** (updated 2026-12-07)
 
-**Goal:** Guide David through building Option 8 (multi-head encoder → ordinal LR router) in `build/options/option-8/`. Claude teaches and reviews; **David writes the code**.
+**Goal:** Guide David through building Option 8 (multi-head encoder → ordinal LR router) in `build/options/option-8/`. Claude teaches and reviews; **David writes all the code**.
 
-**Read first, in this order:** this file, then all of `build/options/option-8/GUIDE.md` (teaching rules, **lesson format**, **teaching style David likes**, stage roadmap). The design is in `build/BUILD-ROUTER-MODEL.md` under "Option 8". David disliked an earlier handed-off session that didn't teach enough and left him unclear what to do, so the style matters as much as the content.
+**Read first, in this order:** this file, then all of `build/options/option-8/GUIDE.md` (teaching rules, **lesson format**, **teaching style David likes**, stage roadmap). Keep text short and visual; long reading overwhelms him. One PowerShell command per code block. Tests first. When a step is too big, split it into 3 tiny runnable pieces (this worked twice today).
 
 **Done** (paths relative to `build/options/option-8/`)
-- Stages 0 and 1, ticked in `GUIDE.md`.
-- `router8/data.py` (`DATA_PATH`, `load_rows`, `rows_in_split`), `features.py` (`message_features` → `word_n`, `has_code_block`, `has_question`; `build_table` → `X, y`), `metrics.py` (accuracy, MAE, under/over-routing), `router.py` (`MODEL_NAMES`, loads the LR model, `route()` is real).
-- 2a, 2b, 2c complete: `scripts/train_lr.py` → `models/lr_features.joblib`.
-- 2d started: `scripts/train_ordinal.py` (`mord.LogisticAT`) → `models/ordinal_features.joblib`. `mord==0.7` installed and in `requirements.txt`.
-- `pytest`: 13 passing.
+- Stages 0, 1 and 2a to 2e. 26 tests pass (about 12 s, loads the NVIDIA model).
+- Router: `mord.LogisticAT` on 9 features, 6 NVIDIA scores (`router8/nvidia_features.py`, cached in `data/nvidia_features.jsonl`) then 3 hand-made, in that order. `route()` loads `models/ordinal_combined.joblib`, `THRESHOLD = 0.40`.
+- 2f confusion matrix: `confusion_matrix(y_true, y_pred)` in `router8/metrics.py` (4x4 list of lists, rows = true tier), two tests in `tests/test_metrics.py`, `scripts/confusion_val.py`.
+- 2f calibration code: `scripts/calibration_val.py` runs and matches Claude's dry run.
 
-**Val results** (test split still unopened)
+**Val results** (112 msgs, test split UNOPENED until Stage 6)
 
-| | LR | ordinal | always tier 1 |
+| model | threshold | under | over |
 |---|---|---|---|
-| accuracy | 0.545 | 0.518 | 0.304 |
-| MAE | 0.625 | 0.589 | 1.330 |
-| under-routing | 0.348 | 0.259 | 0.696 |
-| over-routing | 0.107 | 0.223 | 0.000 |
+| hand-made | 0.45 | 0.250 | 0.223 |
+| NVIDIA only | 0.45 | 0.241 | 0.259 |
+| combined | 0.40 | 0.161 | 0.232 |
+| combined | 0.45 | 0.188 | 0.188 |
 
-David chose under-routing as the main metric with a limit on over-routing. Claude proposed the limit of 0.25; he hasn't objected or explicitly confirmed it.
+Main metric is under-routing, with over-routing capped at 0.25.
 
-**2d finished in code (checked 2026-12-05, 19 tests pass).** `router8/policy.py` (`pick_tier`), `scripts/tune_threshold.py`, `route()` now uses the ordinal model with `THRESHOLD = 0.45` and confidence `probs[tier - 1]`. Val sweep: 0.45 gives over 0.223, under 0.250 (0.40 gives over 0.277, past the 0.25 limit).
+Combined at 0.40, confusion matrix rows (true tier 1 to 4): `[23,9,2,0] [1,19,10,0] [0,4,16,5] [0,2,11,10]`. Under-routing per true tier: 0/34, 1/30, 4/25, **13/23 (tier 4, 57%)**. This is the main 2f finding; David worked it out himself after one wrong try.
 
-**In progress:** 2d checkpoint. David was asked to explain in their own words: (1) why a higher threshold lowers over-routing and raises under-routing, (2) why 0.45 rather than 0.2, (3) why the threshold is tuned on val, not test. Next: 2e (NVIDIA classifier), starting with Learn and a scratchpad dry run.
+Calibration (confidence = `probs[tier - 1]`): high (>= 0.55) n=34, avg conf 0.864, accuracy 0.912; mid n=29, 0.471, 0.517; low (<= 0.45) n=49, 0.360, 0.449. Roughly calibrated, slightly under-confident.
+
+**In progress:** 2f experiment 2, piece A. Experiment 1 is DONE (2026-12-07): his numbers match the dry run and he concluded the prefix does not help, so no prefix. Leftovers he was told about: `build_nvidia_features_prefix.py` did not skip `test` rows (773 rows written; harmless since `exp_prefix.py` only reads train/val, but the spec said skip); unused `MODEL_PATH` and `import joblib` in `exp_prefix.py`. `models/ordinal_combined.joblib` verified unchanged in behaviour. Commit `2acf6f0` ("stuff") only has `metrics.py`; still uncommitted: `tests/test_metrics.py`, four scripts, two models, `data/nvidia_features_prefix.jsonl` (his call whether to keep).
+Experiment 2 = add the 12 task_type probabilities (head_0, softmax, names in `config.json` `task_type_map`) as features 10 to 21. Claude's dry run (val under/over, 21 features): 0.35 → 0.107/0.304, 0.40 → **0.125/0.241**, 0.45 → 0.170/0.205, 0.50 → 0.179/0.170. Train rates are close to val (0.40 → 0.124/0.255), so no sign of overfitting. That is 4 fewer under-routed and 1 more over-routed than the 9-feature model at 0.40: a real but modest gain, still under the 0.25 cap. Split into pieces: **A (assigned now)** test first, then `nvidia_task_probs(text)` in `router8/nvidia_features.py` returning a dict of 12 name → probability (sum 1; for "fix the race condition" the top is Open QA 0.349, then Other 0.241, Classification 0.130); B cache them to `data/nvidia_task_probs.jsonl` (train and val only); C `scripts/exp_task_probs.py` (no model saving) and the keep/drop decision, which he makes.
+Earlier note on experiment 1 follows. Calibration checkpoint passed (he said "about right, yes"; Claude added: slightly under-confident, and only 34 of 112 are high). Assigned: (1) `scripts/build_nvidia_features_prefix.py`, a copy of `build_nvidia_features.py` that writes `data/nvidia_features_prefix.jsonl`, skips `test` rows and passes `"Prompt: " + row["message"]` (about 2 min, 661 rows); (2) `scripts/exp_prefix.py`, a copy of `train_ordinal_combined.py` reading the new file, with the `joblib.dump` lines REMOVED so `models/ordinal_combined.joblib` is not overwritten. Claude's dry run (val, under/over): no prefix 0.35 → 0.134/0.321, 0.40 → 0.161/0.232, 0.45 → 0.188/0.188, 0.50 → 0.205/0.161; prefix 0.35 → 0.152/0.277, 0.40 → 0.170/0.241, 0.45 → 0.205/0.214, 0.50 → 0.214/0.179. Prefix is a hair worse (1 or 2 messages, within noise), so keep no prefix. He must say that in his own words. Optional tidy-ups in `scripts/calibration_val.py`: unused `confusion_matrix` import; repeated block. **Next:** experiment 2, the 12 task_type probabilities as extra features (val only). Then the 2f write-up and tick Stage 2 in `GUIDE.md`.
+
+**Open questions (waiting on David)**
+- Nothing committed since `baba6b2`. Uncommitted: `router8/metrics.py`, `tests/test_metrics.py`, `scripts/confusion_val.py`, `scripts/calibration_val.py`, `models/ordinal_combined.joblib`, `models/ordinal_nvidia_features.joblib` (`route()` needs the first, so a fresh clone crashes on import).
+- `main` is 6 commits ahead of `origin/main`, nothing pushed.
 
 **Gotchas**
-- mord needs `np.array` for X and y (also the one-row table in `route()`); a list gives `'list' object has no attribute 'min'`. Its `OptimizeWarning` is harmless.
-- mord's `predict` is not always the argmax of `predict_proba` (29 of 112 val rows). After switching, `route()` confidence should be `probs[tier - 1]`, not `max(probs)`.
-- Run with `build/options/option-8/.venv/Scripts/python.exe` (`pytest.exe` beside it) from `option-8/`. The repo-root `.venv` is deleted; VS Code once auto-activated it.
-- His terminal is Windows PowerShell 5.1 (`>` writes UTF-16).
-- Intel Arc iGPU, no CUDA (Stage 4 goes on Colab). PyTorch in a OneDrive folder needs handling before 2e.
-- Work in the main checkout on `main`, not a worktree.
+- mord needs `np.array` for X and y. Its `OptimizeWarning` is harmless. Its `predict` is not always the argmax of `predict_proba`; confidence is `probs[tier - 1]`.
+- Always `build/options/option-8/.venv/Scripts/python.exe` and `pytest.exe`, run from `option-8/`. Set `PYTHONUTF8=1` if output is redirected. His terminal is Windows PowerShell 5.1.
+- Work in the main checkout on `main` (HANDOFF.md can't be edited from a worktree).
+- Only amend unpushed commits. David commits himself.
+- Untracked practice files are not for the repo: `scratch.py`, `try_it.py`, `scripts/try_*.py`, `scripts/inspect_weights.py`.
+- Intel Arc iGPU, no CUDA (Stage 4 goes on Colab).
+- David asked whether encoder + LR could be trained as one model. Answer given: yes (end-to-end / CORAL head, or a joint concept bottleneck); build the separate version first and compare in Stage 6.
 
-**Not done yet / for later**
-- Confusion matrix (listed under 2b, never taught); calibration (2f).
-- `route("")` returns tier 1 with high confidence: input validation. A missing model file crashes the import: fallback. Option README with run steps (Stage 7).
-- `scratch.py`, `try_it.py` are throwaways, not committed.
-- `docs/Claude/LEARNING-ENCODERS-VS-DECODERS.md` waits for David's notes. `CLAUDE.md` still mentions a shared root `.venv` (asked once, no answer).
-
-**Git:** David commits himself. Nothing is pushed. At the time of writing, `HANDOFF.md`, `GUIDE.md`, `requirements.txt`, `scripts/train_ordinal.py` and `models/ordinal_features.joblib` were uncommitted.
+**Later, in order**
+1. Robustness: `route("")` returns a confident tier 1/2 (input validation); messages over 512 tokens need truncation in `nvidia_features`; missing model file crashes import (fallback); `snapshot_download` at import needs an offline fallback; duplicate `print_metrics` in `scripts/train_ordinal.py`; unused `import json` in `scripts/tune_threshold.py`; progress f-string with no `print` in `scripts/build_nvidia_features.py`.
+2. Stages 3 to 7 per `GUIDE.md`.
